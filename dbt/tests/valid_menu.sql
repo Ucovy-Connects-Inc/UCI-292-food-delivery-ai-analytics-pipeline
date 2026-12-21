@@ -1,0 +1,1 @@
+select * from {{ ref('stg_menu') }} where price is null or price < 0
