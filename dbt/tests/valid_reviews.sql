@@ -1,0 +1,1 @@
+select * from {{ ref('stg_reviews') }} where rating is null or rating not between 1 and 5 or comment is null
