@@ -1,0 +1,1 @@
+select user_id, name as customer_name, city, age, case when age between 18 and 29 then '18-29' when age between 30 and 44 then '30-44' when age >= 45 then '45+' else 'UNKNOWN' end as age_segment from {{ ref('stg_users') }}

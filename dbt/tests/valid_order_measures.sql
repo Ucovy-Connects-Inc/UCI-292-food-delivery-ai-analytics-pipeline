@@ -1,0 +1,1 @@
+select * from {{ ref('fct_orders') }} where total_amount is null or total_amount < 0 or order_ts is null or (status='DELIVERED' and (delivered_at is null or delivery_minutes < 0))

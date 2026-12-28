@@ -1,0 +1,21 @@
+name: uci292
+version: '1.0'
+config-version: 2
+profile: uci292
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+models:
+  uci292:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+      +copy_grants: true
+    ai:
+      +schema: marts
+      +materialized: table
+      +copy_grants: true
+      +tags: [ai]

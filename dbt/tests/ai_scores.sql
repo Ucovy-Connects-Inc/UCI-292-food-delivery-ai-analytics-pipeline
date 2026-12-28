@@ -1,0 +1,2 @@
+{{ config(tags=['ai']) }}
+select * from {{ source('ai','review_enriched') }} where sentiment_label not in ('positive','negative','neutral') or sentiment_label is null or sentiment_score not between -1 and 1 or sentiment_score is null
